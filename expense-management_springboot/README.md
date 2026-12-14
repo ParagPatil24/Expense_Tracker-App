@@ -5,7 +5,7 @@ Spring Boot backend for creating, listing, updating, deleting, and filtering exp
 ## What we built (step by step)
 
 1. **Spring Boot project**  
-   Java 21, Spring Web, Spring Data JPA, Validation, MySQL driver, Lombok.
+   Java 21, Spring Web, Spring Data JPA, Validation, MySQL driver.
 
 2. **MySQL database**  
    App connects to database `expense_management` on port `3306`.  
