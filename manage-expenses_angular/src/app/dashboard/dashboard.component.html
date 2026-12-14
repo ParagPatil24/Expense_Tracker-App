@@ -1,0 +1,86 @@
+<section class="dashboard">
+  <div class="statRow">
+    <div class="statCard">
+      <div class="statIcon" aria-hidden="true">
+        <!-- <img src="imgs/total.svg" alt="Total Expenses" /> -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M370.944 394.459429H182.857143v352.658285h188.086857v-352.658285z m-47.030857 305.627428H229.888V441.417143h94.025143v258.633143zM606.025143 182.857143H418.011429v564.260571h188.050285V182.857143z m-46.994286 517.229714h-94.061714V229.888h94.061714v470.198857zM182.857143 794.112h658.285714V841.142857H182.857143v-47.030857z m470.198857-46.994286H841.142857V300.397714h-188.086857V747.154286zM700.086857 347.428571h94.025143v352.658286h-94.025143V347.428571z" fill="#363A44"></path></g></svg>
+      </div>
+      <div class="statBody">
+        <span class="statLabel">Total Expenses</span>
+        <strong class="statValue">{{ totalExpenses }}</strong>
+      </div>
+    </div>
+
+    <div class="statCard">
+      <div class="statIcon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M649.874286 242.322286H232.667429C205.238857 242.322286 182.857143 264.484571 182.857143 291.547429v536.941714C182.857143 855.552 205.275429 877.714286 232.667429 877.714286H649.874286c27.392 0 49.773714-22.162286 49.773714-49.225143V291.547429c0-27.062857-22.381714-49.225143-49.773714-49.225143z m0 586.166857l-417.060572 0.109714-0.073143-0.109714V291.693714l0.073143-0.073143h416.987429l0.073143 0.073143v536.795429z" fill="#363A44"></path><path d="M597.942857 355.364571H289.645714c-4.608 0-8.374857 2.925714-8.374857 6.546286v36.096c0 3.584 3.766857 6.582857 8.411429 6.582857h308.224c4.644571 0 8.411429-2.998857 8.411428-6.582857v-36.096c0-3.620571-3.766857-6.582857-8.411428-6.582857z m0 121.856H290.889143c-4.644571 0-8.411429 2.925714-8.411429 6.582858v36.059428c0 3.620571 3.766857 6.582857 8.411429 6.582857h306.980571c4.644571 0 8.411429-2.962286 8.411429-6.582857v-36.059428c0-3.657143-3.766857-6.582857-8.411429-6.582858z m0 121.417143H290.889143c-4.644571 0-8.411429 2.925714-8.411429 6.546286v36.059429c0 3.657143 3.766857 6.582857 8.411429 6.582857h306.980571c4.644571 0 8.411429-2.925714 8.411429-6.582857v-36.059429c0-3.620571-3.766857-6.582857-8.411429-6.582857z m-128.987428 112.896H287.414857c-2.706286 0-4.864 2.962286-4.864 6.582857v36.096c0 3.584 2.194286 6.546286 4.864 6.546286h181.540572c2.706286 0 4.864-2.925714 4.864-6.582857v-36.059429c0-3.620571-2.157714-6.582857-4.864-6.582857z" fill="#363A44"></path><path d="M754.834286 146.285714H337.664c-27.355429 0-49.773714 22.162286-49.773714 49.225143v25.490286h49.773714v-25.417143l0.109714-0.073143h416.950857l0.073143 0.073143v536.795429l-0.073143 0.073142h-31.049142v49.225143h31.122285c27.428571 0 49.810286-22.162286 49.810286-49.225143V195.510857A49.517714 49.517714 0 0 0 754.834286 146.285714z" fill="#363A44"></path></g></svg>
+      </div>
+      <div class="statBody">
+        <span class="statLabel">Total transactions</span>
+        <strong class="statValue">{{ totalTransactions }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="expenseList">
+    <div class="expenseListHeader">
+      <h2 class="expenseListTitle">Expense List</h2>
+      <input
+        class="expenseSearch"
+        type="search"
+        [(ngModel)]="searchText"
+        placeholder="Search expenses..."
+      />
+    </div>
+
+    <div class="tableWrap">
+      <table class="expenseTable">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Payment</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (expense of filteredExpenses; track expense.id) {
+            <tr>
+              <td>{{ expense.title }}</td>
+              <td>{{ expense.amount  }}</td>
+              <td>{{ expense.category }}</td>
+              <td>{{ expense.paymentMethod }}</td>
+              <td>{{ expense.description }}</td>
+              <td>
+                <div class="actionBtns">
+                  <button
+                    type="button"
+                    class="actionBtn actionBtnEdit"
+                    aria-label="Edit expense"
+                    (click)="onEdit(expense)"
+                  >
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M19.2071 2.79312C17.9882 1.57417 16.0119 1.57417 14.7929 2.79312L5.68463 11.9014C5.30015 12.2859 5.0274 12.7676 4.89552 13.2951L4.02988 16.7577C3.94468 17.0985 4.04453 17.459 4.29291 17.7073C4.54129 17.9557 4.90178 18.0556 5.24256 17.9704L8.70513 17.1047C9.23263 16.9729 9.71437 16.7001 10.0988 16.3156L19.2071 7.20733C20.4261 5.98838 20.4261 4.01207 19.2071 2.79312Z" fill="#4296FF"></path> <path d="M4 21C4 20.4477 4.44772 20 5 20H19C19.5523 20 20 20.4477 20 21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21Z" fill="#152C70"></path> </g></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="actionBtn actionBtnDelete"
+                    aria-label="Delete expense"
+                    (click)="onDelete(expense)"
+                  >
+                  <svg viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M154 260h568v700H154z" fill="#FF3B30"></path><path d="M624.428 261.076v485.956c0 57.379-46.737 103.894-104.391 103.894h-362.56v107.246h566.815V261.076h-99.864z" fill="#030504"></path><path d="M320.5 870.07c-8.218 0-14.5-6.664-14.5-14.883V438.474c0-8.218 6.282-14.883 14.5-14.883s14.5 6.664 14.5 14.883v416.713c0 8.219-6.282 14.883-14.5 14.883zM543.5 870.07c-8.218 0-14.5-6.664-14.5-14.883V438.474c0-8.218 6.282-14.883 14.5-14.883s14.5 6.664 14.5 14.883v416.713c0 8.219-6.282 14.883-14.5 14.883z" fill="#152B3C"></path><path d="M721.185 345.717v-84.641H164.437z" fill="#030504"></path><path d="M633.596 235.166l-228.054-71.773 31.55-99.3 228.055 71.773z" fill="#FF3B30"></path><path d="M847.401 324.783c-2.223 0-4.475-0.333-6.706-1.034L185.038 117.401c-11.765-3.703-18.298-16.239-14.592-27.996 3.706-11.766 16.241-18.288 27.993-14.595l655.656 206.346c11.766 3.703 18.298 16.239 14.592 27.996-2.995 9.531-11.795 15.631-21.286 15.631z" fill="#FF3B30"></path></g></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="emptyRow" colspan="6">No expenses found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

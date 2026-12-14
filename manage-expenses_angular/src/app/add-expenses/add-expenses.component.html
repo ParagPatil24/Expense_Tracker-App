@@ -1,0 +1,88 @@
+<section class="expenseForm">
+  <h1 class="expenseFormHeading">Add Expense</h1>
+  <p class="expenseFormHint">Fill in the details below to save a new expense.</p>
+
+  <form class="expenseFormForm" [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+    <label class="field">
+      <span class="fieldLabel">Title</span>
+      <input
+        class="fieldInput"
+        type="text"
+        formControlName="title"
+        placeholder="e.g. Grocery shopping"
+      />
+      @if (isInvalid('title')) {
+        <span class="fieldError">{{ errorText('title') }}</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="fieldLabel">Amount</span>
+      <input
+        class="fieldInput"
+        type="number"
+        formControlName="amount"
+        placeholder="e.g. 500"
+        min="1"
+      />
+      @if (isInvalid('amount')) {
+        <span class="fieldError">{{ errorText('amount') }}</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="fieldLabel">Category</span>
+      <select
+        class="fieldInput"
+        formControlName="category"
+      >
+        <option value="" disabled>Select category</option>
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+      @if (isInvalid('category')) {
+        <span class="fieldError">{{ errorText('category') }}</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="fieldLabel">Payment method</span>
+      <select
+        class="fieldInput"
+        formControlName="paymentMethod"
+      >
+        <option value="" disabled>Select payment method</option>
+        @for (method of paymentMethods; track method) {
+          <option [value]="method">{{ method }}</option>
+        }
+      </select>
+      @if (isInvalid('paymentMethod')) {
+        <span class="fieldError">{{ errorText('paymentMethod') }}</span>
+      }
+    </label>
+
+    <label class="field fieldFull">
+      <span class="fieldLabel">Description</span>
+      <textarea
+        class="fieldInput fieldTextarea"
+        formControlName="description"
+        rows="4"
+        placeholder="Optional notes about this expense"
+      ></textarea>
+    </label>
+
+    <div>
+      <button class="btn btnPrimary" type="submit" [disabled]="isSaving">
+        {{ isSaving ? 'Saving...' : 'Save expense' }}
+      </button>
+      <span
+        class="responseMsg"
+        [class.responseMsgSuccess]="isSuccess"
+        [class.responseMsgError]="responseMessage && !isSuccess"
+      >
+        {{ responseMessage }}
+      </span>
+    </div>
+  </form>
+</section>

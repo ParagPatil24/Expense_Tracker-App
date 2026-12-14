@@ -1,0 +1,172 @@
+.dashboard {
+  padding: 28px;
+}
+
+.statRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 284px;
+  padding: 22px 18px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: #475467;
+  background: #f2f4f7;
+  border-radius: 10px;
+
+  svg,
+  img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+}
+
+.statBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font-size: 0.88rem;
+  color: #667085;
+}
+
+.statValue {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #101828;
+  line-height: 1.2;
+}
+
+.expenseList {
+  margin-top: 28px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.expenseListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.expenseListTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+.expenseSearch {
+  width: 260px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+  color: #101828;
+
+  &:focus {
+    outline: 2px solid #1f0a7c;
+    outline-offset: 1px;
+    border-color: #1f0a7c;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.expenseTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.expenseTable th,
+.expenseTable td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eaecf0;
+  font-size: 0.92rem;
+  color: #344054;
+}
+
+.expenseTable th {
+  background: #f9fafb;
+  color: #475467;
+  font-weight: 600;
+}
+
+.actionBtns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+
+  img {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+}
+
+.actionBtnEdit {
+  background: #eff6ff;
+}
+
+.actionBtnDelete {
+  background: #fef2f2;
+}
+
+.emptyRow {
+  text-align: center;
+  color: #667085;
+  padding: 24px 12px;
+}
+
+@media (max-width: 700px) {
+  .expenseListHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .expenseSearch {
+    width: 100%;
+  }
+}
